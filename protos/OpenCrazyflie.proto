@@ -1,0 +1,63 @@
+#VRML_SIM R2027a utf8
+# license: MIT
+# license url: https://github.com/bitcraze/crazyflie-simulation/blob/main/LICENSE
+# keywords: robot/flying
+# Crazyflie 2.1 by Bitcraze, 27 g. Shapes: Bitcraze (MIT, see meshes/LICENSE-bitcraze.txt). Motors and physics: made for RoboFeat from published numbers.
+PROTO OpenCrazyflie [
+  field SFVec3f    translation    0 0 0.015
+  field SFRotation rotation       0 0 1 0
+  field SFString   name           "drone"
+  field SFString   controller     "<none>"
+  field MFString   controllerArgs []
+  field SFColor    light          0 0.6 1
+]
+{
+  Robot {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    controller IS controller
+    controllerArgs IS controllerArgs
+    children [
+      CadShape { url "meshes/cf2_assembly.dae" }
+      Pose { translation 0 0 -0.008 children [ Shape { appearance PBRAppearance { baseColor IS light emissiveColor IS light emissiveIntensity 6 roughness 1 metalness 0 } geometry Sphere { radius 0.007 subdivision 2 } } ] }
+      GPS { }
+      InertialUnit { }
+      Gyro { }
+      Propeller {
+        shaftAxis 0 0 1  centerOfThrust 0.031 -0.031 0.008
+        thrustConstants 2.88e-08 0  torqueConstants 7.24e-10 0
+        device RotationalMotor { name "m1" maxVelocity 2300 maxTorque 30000 }
+        fastHelix Solid { translation 0.031 -0.031 0.008 name "fast1" children [
+          Shape { appearance PBRAppearance { baseColor 0.75 0.8 0.9 transparency 0.72 roughness 0.3 metalness 0 } geometry Cylinder { radius 0.0235 height 0.0008 subdivision 32 } } ] }
+        slowHelix Solid { translation 0.031 -0.031 0.008 name "slow1" children [ CadShape { url "meshes/ccw_prop.dae" } ] }
+      }
+      Propeller {
+        shaftAxis 0 0 1  centerOfThrust -0.031 -0.031 0.008
+        thrustConstants -2.88e-08 0  torqueConstants 7.24e-10 0
+        device RotationalMotor { name "m2" maxVelocity 2300 maxTorque 30000 }
+        fastHelix Solid { translation -0.031 -0.031 0.008 name "fast2" children [
+          Shape { appearance PBRAppearance { baseColor 0.75 0.8 0.9 transparency 0.72 roughness 0.3 metalness 0 } geometry Cylinder { radius 0.0235 height 0.0008 subdivision 32 } } ] }
+        slowHelix Solid { translation -0.031 -0.031 0.008 name "slow2" children [ CadShape { url "meshes/cw_prop.dae" } ] }
+      }
+      Propeller {
+        shaftAxis 0 0 1  centerOfThrust -0.031 0.031 0.008
+        thrustConstants 2.88e-08 0  torqueConstants 7.24e-10 0
+        device RotationalMotor { name "m3" maxVelocity 2300 maxTorque 30000 }
+        fastHelix Solid { translation -0.031 0.031 0.008 name "fast3" children [
+          Shape { appearance PBRAppearance { baseColor 0.75 0.8 0.9 transparency 0.72 roughness 0.3 metalness 0 } geometry Cylinder { radius 0.0235 height 0.0008 subdivision 32 } } ] }
+        slowHelix Solid { translation -0.031 0.031 0.008 name "slow3" children [ CadShape { url "meshes/ccw_prop.dae" } ] }
+      }
+      Propeller {
+        shaftAxis 0 0 1  centerOfThrust 0.031 0.031 0.008
+        thrustConstants -2.88e-08 0  torqueConstants 7.24e-10 0
+        device RotationalMotor { name "m4" maxVelocity 2300 maxTorque 30000 }
+        fastHelix Solid { translation 0.031 0.031 0.008 name "fast4" children [
+          Shape { appearance PBRAppearance { baseColor 0.75 0.8 0.9 transparency 0.72 roughness 0.3 metalness 0 } geometry Cylinder { radius 0.0235 height 0.0008 subdivision 32 } } ] }
+        slowHelix Solid { translation 0.031 0.031 0.008 name "slow4" children [ CadShape { url "meshes/cw_prop.dae" } ] }
+      }
+    ]
+    boundingObject Pose { translation 0 0 -0.002 children [ Cylinder { radius 0.055 height 0.024 } ] }
+    physics Physics { density -1 mass 0.027 centerOfMass [ 0 0 0 ] inertiaMatrix [ 2.3951e-05 2.3951e-05 3.2347e-05, 0 0 0 ] }
+  }
+}
